@@ -1,0 +1,24 @@
+<%- include('partials/header') %>
+    <div class="container">
+        <article class="post-full">
+            <h2>
+                <%= post.title %>
+            </h2>
+            <div class="post-meta">
+                <span class="author">作者: <%= post.author %></span>
+                <span class="date">
+                    <%= post.date.toLocaleDateString('zh-TW') %>
+                </span>
+            </div>
+            <div class="post-content">
+                <%= post.content %>
+            </div>
+            <div class="post-actions">
+                <form action="/delete/<%= post.id %>" method="POST" style="display: inline;"
+                    onsubmit="return confirm('確定要刪除這篇文章嗎？');">
+                    <button type="submit" class="delete-btn">刪除文章</button>
+                </form>
+                <a href="/" class="back-link">← 返回首頁</a>
+            </div>
+        </article>
+    </div>
